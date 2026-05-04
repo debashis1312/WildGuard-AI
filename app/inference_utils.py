@@ -67,9 +67,9 @@ class InferenceEngine:
                 rf_model = rf_data['model']
                 rf_scaler = rf_data['scaler']
                 rf_features = rf_data['features']
-                print(f"✓ Random Forest model loaded")
+                print(f"[OK] Random Forest model loaded")
             except Exception as e:
-                print(f"⚠ Error loading RF: {e}")
+                print(f"[WARN] Error loading RF: {e}")
         
         # Load XGBoost
         xgb_path = MODELS_DIR / "xgboost_risk_model.json"
@@ -79,9 +79,9 @@ class InferenceEngine:
                 import xgboost as xgb
                 xgb_model = xgb.Booster()
                 xgb_model.load_model(str(xgb_path))
-                print(f"✓ XGBoost model loaded")
+                print(f"[OK] XGBoost model loaded")
             except Exception as e:
-                print(f"⚠ Error loading XGBoost: {e}")
+                print(f"[WARN] Error loading XGBoost: {e}")
                 
         return rf_model, rf_scaler, rf_features, xgb_model
 
@@ -155,7 +155,7 @@ class InferenceEngine:
             return fit, forecast
             
         except Exception as e:
-            print(f"⚠ ARIMA forecast failed for {species_name}: {e}")
+            print(f"[WARN] ARIMA forecast failed for {species_name}: {e}")
             return None, None
 
     # Keep Prophet as a fallback method

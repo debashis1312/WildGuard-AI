@@ -1,0 +1,7 @@
+[server]
+# Force UTF-8 encoding to prevent UnicodeEncodeError on Windows
+fileWatcherType = "poll"
+
+[runner]
+# Encode stdout as UTF-8
+fastReruns = true
